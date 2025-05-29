@@ -1,35 +1,62 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/XLs6bznL)
-# task1_round2_DD
+# Hazard Classification Model
 
-- **Problem statement, Train & Test set** https://app.logicloom.iitmparadox.org/round2/4
+A machine learning model for classifying hazards based on product descriptions and other features. This project was developed as part of the LogicLoom Task 1 Round 2 competition.
 
-## Run Validator
+## Problem Statement
 
-- **Compulsorily submit your prediction files here to check your score -** https://app.logicloom.iitmparadox.org/round2/runvalidator
+The goal is to classify different types of hazards from product data. The model predicts hazard categories using text and other features from product descriptions. Performance is evaluated using macro-averaged F1-score on the predicted `hazard` labels against the ground truth `hazards-type` annotations.
 
+## Dataset
+
+- **Training Data**: [`hazards.csv`](data/hazards.csv) and [`hazards.xlsx`](data/hazards.xlsx)
+- **Test Data**: [`Hazards_UNLABELLED_TEST.csv`](data/Hazards_UNLABELLED_TEST.csv)
+- **Output Format**: Predictions should include `hazard` and `product` columns
+
+## Tech Stack
+
+- **Python**: Primary programming language
+- **Scikit-learn**: Machine learning framework
+- **XGBoost**: Gradient boosting classifier
+- **Pandas**: Data manipulation and analysis
+- **NumPy**: Numerical computing
+- **TF-IDF Vectorization**: Text feature extraction
+- **Pickle**: Model serialization
+
+## Model Architecture
+
+The model uses a combination of:
+1. **TF-IDF Vectorization**: For text feature extraction from product descriptions
+2. **XGBoost Classifier**: For classification with gradient boosting
+3. **Label Encoding**: For categorical target variables
+
+### Model Files
+- [`hazard_classification_model.pkl`](models/hazard_classification_model.pkl): Trained XGBoost model
+- [`tfidf_vectorizer.pkl`](models/tfidf_vectorizer.pkl): Fitted TF-IDF vectorizer
+- [`label_map.pkl`](models/label_map.pkl): Label encoding mappings
+
+## Usage
+
+### Run predictions
+```bash
+python main.py
 ```
---- Deliverables
 
->> We will be using GitHub classroom to track your progress.
+## Performance
 
->> Participants SHOULD REFRAIN from creating any further repos or upload files anywhere else.
+- **Best F1-Score**: 0.73 (macro-averaged)
+- **Best Run Results**: [`result_xgboost0.73.csv`](best_run/result_xgboost0.73.csv)
 
-> Codes (pre-processing pipeline, model building and testing) - either in `main.py` OR upload `main.ipynb` file
-> Test run file (best run, in .csv format) - upload a `preds.csv` file
-```
+## Model Development Process
 
-## Timeline
+1. **Data Preprocessing**: Text cleaning and feature extraction using TF-IDF
+2. **Model Training**: XGBoost classifier with hyperparameter tuning
+3. **Validation**: Cross-validation on training set split
+4. **Testing**: Predictions on unlabeled test set
 
-- Release of train data: 23rd May 2025
-- Training & validation phase starts (teams can optimize their models based on validation performance): 23rd May 2025
-- Release of unlabelled test data: 26th May 2025
-- Testing phase starts: 27th May 2025
-- Deadline to submit final runs: 28th May 2025
+## Contributors
 
-> There won't be a separate validation dataset. The train set has enough rows, split it for validation purpose.
+- **Team PyRates**: 
+    - Adrija De
+    - Harshit Sahu
+    - Rajat Shenoi
 
-> We will provide an interface to test-run your model performance on the main test data any number of times before you submit your final prediction file. This will help you optimize your model performance & submit the best run.
-
-> We will compute the model performance by calculating the macro avg. F1-score on the predicted labels `hazard` using the annotated label `hazards-type` as ground truth.
-
-- Please make sure that your test run file adheres to the correct format and contains the correct column headers (especially the ID and prediction column names - hazard and product), incase of any mismatch our system will fail to evaluate your submissions.
